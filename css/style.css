@@ -1,0 +1,611 @@
+@import url(./font.css);
+
+
+:root {
+    /* Colors */
+
+    /* Neutral */
+
+    --neutral-900: hsl(33, 15%, 15%);
+    --neutral-800: hsl(33, 22%, 20%);
+    --neutral-700: hsl(32, 20%, 29%);
+    --neutral-600: hsl(33, 17%, 41%);
+    --neutral-400: hsl(36, 22%, 86%);
+    --neutral-200: hsl(30, 24%, 93%);
+    --neutral-100: hsl(35, 60%, 96%);
+    --neutral-50: hsl(40, 60%, 98%);
+    --neutral-0: hsl(0, 0%, 100%);
+
+    /* Sun */
+
+    --sun-500: hsl(42, 83%, 58%);
+    --sun-300: hsl(44, 84%, 75%);
+    --sun-200: hsl(45, 100%, 74%);
+    --sun-50: hsl(41, 100%, 93%);
+
+    /* Terracotta */
+
+    --terracotta-700: hsl(15, 69%, 37%);
+    --terracotta-600: hsl(15, 74%, 41%);
+    --terracotta-500: hsl(18, 62%, 47%);
+    --terracotta-400: hsl(22, 72%, 56%);
+
+    /* Blue */
+
+    --blue-500: hsl(230, 49%, 56%);
+
+    /* Rose */
+
+    --rose-500: hsl(340, 48%, 52%);
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+body {
+    font-size: 14px;
+    background-color: var(--neutral-100);
+    font-family: "DM Sans";
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+a {
+    text-decoration: none;
+}
+*:has(.container) {
+    width: 100%;
+    padding: 0 5px;
+    margin: 5px 0;
+}
+.container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+span,img {
+    display: inline-block;
+}
+/* Start Menu Header */
+aside {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+}
+aside > * {
+    padding: 10px;
+}
+#menu:has(.header .menu-icon input[type="checkbox"]) .menu-hidden {
+    display: none;
+}
+#menu:has(.header .menu-icon input[type="checkbox"]:checked) .menu-hidden {
+    display: block;
+}
+#menu:has(.header .menu-icon input[type="checkbox"]) ~ .content-hidden  {
+    display: flex;
+}
+#menu:has(.header .menu-icon input[type="checkbox"]:checked) ~ .content-hidden{
+    display: none;
+} 
+#menu .header .container{
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--neutral-400);
+}
+.logo-box img {
+    width: 150px;
+    height: auto;
+}
+.menu-icon input[type="checkbox"] {
+    appearance: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 3px;
+    border: 1px solid var(--neutral-400);
+    background-image: url("../assets/images/icon-menu.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 25px 25px;
+}
+.menu-icon input[type="checkbox"]:checked {
+    background-image: url("../assets/images/icon-close.svg");
+}
+/* End Menu Header */
+
+
+/* Start Navigation Menu*/
+aside nav {
+    height: 75vh;
+}
+nav .container {
+    padding: 5px 10px;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+}
+nav .container ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+nav .container ul li  {
+    padding: 10px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    border-radius: 10px;
+}
+nav .container ul li img {
+    padding-right: 10px;
+}
+nav .container ul li a {
+    flex-grow: 2;
+    color: var(--neutral-600);
+}
+.notification ,
+nav .container ul li:hover{
+    background-color: var(--neutral-0);
+}
+
+nav .container ul li:hover a,
+nav .container ul .notification a {
+    color: #000;
+    font-weight: 500;
+}
+.notification::after {
+    content: "1";
+    width: 20px;
+    height: 20px;
+    text-align: center;
+    border-radius: 50%;
+    color: var(--neutral-0);
+    font-family: "Fraunces";
+    background-color: var(--terracotta-400);
+}
+/* End Navigation Menu*/
+
+/* Start Weather Box */
+.weather-box {
+    padding: 20px;
+    background-color: var(--sun-200);
+    background-image: url("../assets/images/icon-weather.svg");
+    background-repeat: no-repeat;
+    background-origin: border-box;
+    background-position: calc(100% + 10px) -20px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+}
+.weather-box .location,
+.weather-box .state {
+    font-family: "DM Mono";
+    color: var(--neutral-700);
+}
+.weather-box .temperature {
+    font-family: "Fraunces";
+    font-style: normal;
+    font-size: 3rem;
+}
+.weather-box .location {
+    text-transform: uppercase;
+}
+/* End Weather Box */
+
+/* Start Menu Footer */
+.footer-box {
+    padding: 20px;
+    border-top: 1px solid var(--neutral-400);
+    font-family: "DM Mono";
+    text-transform: uppercase;
+    color: var(--neutral-600);
+    width: 100%;
+}
+/* End Menu Footer */
+
+/* Start Main Header */
+header {
+    height: fit-content;
+}
+header .container {
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+.head-box {
+    width: 100%;
+}
+.head-box p {
+    font-family: "DM Mono";
+    color: var(--neutral-600)
+}
+.head-box h1 {
+    font-size: 2rem;
+    font-family: "Fraunces";
+}
+.head-box h1 span {
+    font-style: italic;
+    color: var(--terracotta-600)
+}
+.button-box {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    height: 40px;
+}
+.button-box button {
+    width: 175px;
+    padding: 5px 0;
+    border: none;
+    font-size: 1.1rem;
+    border-radius: 20px;
+    font-family: "DM Sans";
+    font-weight: 500;
+    cursor: pointer;
+}
+.button-box button:focus {
+    outline: 1px solid var(--terracotta-600);
+    outline-offset: 2px;
+}
+.button-box .print-button {
+    background-color: var(--neutral-0);
+    border: 1px solid var(--neutral-400);
+}
+.button-box .calendar-button {
+    background-color: var(--neutral-900);
+    color: var(--neutral-0)
+}
+/* End Main Header */
+
+
+/* Start Note Card */
+main .container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+.card {
+    width: calc((340 / 375) * 100vw);
+    max-width: 400px;
+    min-width: 340px;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    border-radius: 15px;
+    height: 480px;
+    justify-content: space-between;
+}
+.note-card {
+    padding: 40px;
+    background-color: var(--terracotta-600);
+    color: white;
+    background-repeat: no-repeat;
+    background-image: url("../assets/images/icon-sun.svg");
+    background-position: calc(100% - 40px) 50px;
+    background-size: 50px 50px;
+    rotate: 2deg;
+}
+.welcome {
+    border-top: 1px dashed var(--neutral-400);
+    padding-top: 10px;
+    font-family: "DM Mono";
+    color: var(--neutral-400);
+    text-transform: uppercase;
+}
+.note {
+    font-family: "Fraunces";
+    font-style: italic;
+    font-size: 1.2rem;
+}
+.margaux {
+    font-size: 2.5rem;
+    font-family: "Fraunces";
+    font-style: italic;
+    font-weight: 500;
+    padding: 10px 0;
+}
+.note-content {
+    font-family: "DM Mono";
+    padding: 10px 0;
+    font-size: 1rem;
+    color: var(--neutral-400)
+    margin
+}
+.room {
+    text-transform: uppercase;
+}
+.la-garrigue {
+    font-family: "Fraunces";
+    font-size: 1.5rem;
+}
+/* End Note Card */
+
+/* Start Receipt Card */
+.receipt-card {
+    background-color: white;
+    padding: 20px;
+    font-family: "DM Mono";
+    color: var(--neutral-900);
+    rotate: -2deg;
+}
+.receipt-card div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-top: 1px dashed #000;
+}
+.receipt-card .div1 p {
+    text-transform: uppercase;
+}
+.receipt-card div .bold {
+    font-family: "Fraunces";
+    font-weight: 500;
+    text-transform: none;
+    font-size: 1.5rem;
+    color: black;
+}
+.receipt-card .div2 .check {
+    text-transform: uppercase;
+}
+.receipt-card .div2 .bold {
+    font-size: 2.5rem;
+    padding: 10px 0;
+}
+.receipt-card .div2 .week-time{
+    font-family: "DM Sans";
+    font-size: 1.1rem;
+}
+
+
+.receipt-card .div3 table {
+    width: 100%;
+}
+.receipt-card .div3 table tr {
+    display: flex;
+    justify-content: space-between;
+}
+.receipt-card .div3 table th{
+    text-align: start;
+}
+.receipt-card .div4 {
+    flex-grow: 2;
+}
+.receipt-card .div4 span {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    height: 100%;
+}
+.receipt-card .div4 .left {
+    gap: 32px;
+}
+.receipt-card .div4 .right .total-price {
+    font-size: 2rem;
+}
+.receipt-card .div4 span * {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.receipt-card .div4 span .barcode {
+    border: none;
+}
+/* End Receipt Card */
+
+/* Start Hover Note*/
+.hover-note {
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+.hover-note::after,
+.hover-note::before {
+    content: " ";
+    display: inline-block;
+    background-image: url("../assets/images/icon-sparkle.svg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+}
+/* End Hover Note*/
+
+/* Start Info Cards */
+.info-cards-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+.info-card {
+    width: calc((340 / 375) * 100vw);
+    max-width: 420px;
+    min-width: 340px;
+    height: 300px;
+    background-color: var(--neutral-0);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    border: 1px solid var(--neutral-600);
+    border-radius: 10px;
+    gap: 25px;
+    cursor: pointer;
+}
+.info-card .info-card-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.info-card .info-card-header span img {
+    width: 40px;
+    padding: 5px;
+    border-radius: 8px;
+}
+.info-card .info-card-header span {
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    font-family: "DM Mono";
+    display: inline-flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+.info-card .info-card-header span.info-card-number,
+.info-card .info-card-title h2  {
+    font-family: "Fraunces";
+    font-weight: 500;
+    font-size: 1.5rem;
+}
+.info-card .info-card-title p {
+    color: var(--neutral-600);
+    padding: 10px;
+}
+.info-card .info-card-body {
+    width: 100%;
+    font-weight: 600px;
+    color: var(--neutral-900);
+    font-size: 1.1rem;
+
+}
+.info-card-2 .info-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.info-card-2 .info-card-body .wifi-field {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--neutral-400);
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+.copy-button {
+    padding: 5px 15px;
+    border: none;
+    margin-left: 5px;
+    border-radius: 15px;
+    background-color: var(--neutral-0);
+    cursor: pointer;
+}
+.copy-button:focus {
+    background-color: var(--neutral-200);
+}
+.info-card-1 .info-card-header {
+    color: var(--terracotta-700)
+}
+.info-card-1 .info-card-header span img {
+    background-color: var(--terracotta-700);
+}
+
+.info-card-2 .info-card-header {
+    color: var(--blue-500)
+}
+.info-card-2 .info-card-header span img {
+    background-color: var(--blue-500);
+}
+
+.info-card-3 .info-card-header {
+    color: var(--rose-500)
+}
+.info-card-3 .info-card-header span img {
+    background-color: var(--rose-500);
+}
+/* End Info Cards */
+
+/* Start Footer */
+footer {
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* End Footer */
+
+@media screen and (min-width: 600px) {
+    header > .container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+@media screen and (min-width: 900px) {
+    .cards-container {
+        flex-direction: row-reverse;
+        gap: 0;
+        background-image: url("../assets/images/illustration-sun.svg");
+        background-position: center;
+        background-repeat: no-repeat;
+        transition: all 0.3s ease-in-out;
+    }
+    .card {
+        margin: 0 -5px;
+    }
+    .hover-note {
+        display: block;
+        align-self: center;
+    }
+    .cards-container:hover {
+        gap: 200px;
+        cursor: pointer;
+    }
+    .info-cards-container {
+        flex-flow: row wrap;
+    }
+}
+
+
+@media screen and (min-width: 1440px) {
+    .menu-icon input[type="checkbox"] {
+        display: none;
+    }
+    body {
+        grid-template-columns: 375px 1fr;
+        grid-template-areas: "menu header"
+        "menu main"
+        "menu footer";
+        gap: 40px 0;
+    }
+    #menu {
+        display: flex;
+        grid-area: menu;
+        position: sticky;
+    }
+    header {
+        grid-area: header;
+    }
+    main {
+        grid-area: main;
+    }
+    footer {
+        grid-area: footer;
+    }
+    #menu:has(.header .menu-icon input[type="checkbox"]) .menu-hidden {
+        display: flex;
+    }
+    #menu:has(.header .menu-icon input[type="checkbox"]:checked) ~ .content-hidden{
+        display: flex;
+    }
+    .info-cards-container {
+        flex-wrap: nowrap;
+    }
+}
