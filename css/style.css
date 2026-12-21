@@ -267,7 +267,7 @@ header .container {
 main .container {
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 100px;
 }
 .cards-container {
     display: flex;
@@ -549,6 +549,9 @@ footer {
     }
 }
 @media screen and (min-width: 900px) {
+    main .container {
+        gap: 30px;
+    }
     .cards-container {
         flex-direction: row-reverse;
         gap: 0;
