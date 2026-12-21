@@ -25,13 +25,14 @@ Users should be able to:
 
 ### Screenshot
 
-![Desktop Screenshot](./screenshot-desktop.png)
-![Mobile Screenshot](./screenshot-mobile.png)
+![Desktop Screenshot](./solution-preview/desktop-preview.png)
+![Mobile Screenshot](./solution-preview/mobile-preview.png)
+![Mobile Menu Screenshot](./solution-preview/mobile-menu-preview.png)
 
 ### Links
 
-- Solution URL: [Add solution URL here](https://your-solution-url.com)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Solution URL: [solution URL]([https://your-solution-url.com](https://has-dev11.github.io/Frontend-Mentor-Hotel-booking-confirmation-page/))
+- Live Site URL: [live site URL]([https://your-live-site-url.com](https://has-dev11.github.io/Frontend-Mentor-Hotel-booking-confirmation-page/))
 
 ## My process
 
